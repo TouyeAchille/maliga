@@ -1,0 +1,26 @@
+{
+  "template": "https://github.com/TouyeAchille/cookiecutter-llmops-pypackage-project-template.git",
+  "commit": "c0320429e5507a46314c5129d9d81121f09f0db2",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "project_name": "maliga",
+      "project_slug": "maliga",
+      "package_name": "maliga",
+      "project_team": "Maliga-legal-Team",
+      "author_name": "Maliga",
+      "author_email": "maliga.team@gmail.com",
+      "python_version": "3.11",
+      "version": "0.1.0",
+      "description": "Maliga Legal Assistant is an AI-powered legal assistant specialized in French employment law (droit du travail), helping users understand labor regulations, analyze employment contracts, identify their rights and obligations, and obtain reliable legal guidance.",
+      "year": "2026",
+      "mlflow_version": "3.18.2",
+      "github_owner": "TouyeAchille",
+      "default_branch": "main",
+      "github_repo_visibility": "public",
+      "_template": "https://github.com/TouyeAchille/cookiecutter-llmops-pypackage-project-template.git",
+      "_commit": "c0320429e5507a46314c5129d9d81121f09f0db2"
+    }
+  },
+  "directory": null
+}
