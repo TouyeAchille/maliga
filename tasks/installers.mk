@@ -11,16 +11,38 @@ venv:
 	@echo "Virtual environment created successfully!"
 
 
-
 install-dep:
 	@echo "Installing dependencies..."
+
 ifeq ($(GROUP),all)
-	@echo "Installing all dependency groups and extras..."
+	@echo "Installing all dependencies, groups and extras..."
 	uv sync --all-groups --all-extras
+
+else ifeq ($(GROUP), all-groups)
+	@echo "Installing main dependencies and all groups..."
+	uv sync --all-groups 
+
+else ifeq ($(GROUP), all-extras)
+	@echo "Installing main dependencies,and all extra..."
+	uv sync --all-extras 
+
+else ifeq ($(GROUP),)
+	@echo "Installing main dependencies..."
+	uv sync
+
+else ifeq ($(GROUP),no-dev)
+	@echo "Installing main dependencies without dev..."
+	uv sync --no-dev
+
+else ifeq ($(ONLY_GROUP),true)
+	@echo "Installing only group: $(GROUP)"
+	uv sync --only-group $(GROUP)
+
 else
-	@echo "Installing dependency group: $(GROUP)"
+	@echo "Installing main dependencies + group: $(GROUP)"
 	uv sync --group $(GROUP)
 endif
+
 	@echo "Dependencies installed successfully!"
 
 
@@ -39,3 +61,5 @@ update-lockfile:
 
 # Run all the installers.
 installers: install-dep install-hooks update-hooks
+
+

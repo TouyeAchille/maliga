@@ -1,0 +1,17 @@
+KIND: Chunk_Catalog
+
+# splitting strategy
+
+split_by_token:
+  KIND: tokens
+  chunk_size: 1200
+  chunk_overlap: 100
+  encoding_name: cl100k_base
+
+split_by_character:
+  KIND: character
+  chunk_size: 1200
+  chunk_overlap: 100
+
+#split_by_sentence:
+  #KIND: sentences
