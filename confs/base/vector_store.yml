@@ -1,0 +1,11 @@
+KIND: Vector_Store
+
+vector_store:
+  KIND: qdrant
+  url: ${QDRANT_URL}
+  #api_key: "${oc.env:QDRANT_API_KEY}}"
+  collection_name: legal_knowledge_base
+  distance: Cosine
+  vector_size: 1536
+  embeddig_model: openai-text-embedding-3-small
+  

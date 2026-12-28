@@ -10,8 +10,10 @@ from loguru import logger
 
 _LOG_LEVELS = {"TRACE", "DEBUG", "INFO", "SUCCESS", "WARNING", "ERROR", "CRITICAL"}
 _TEXT_FORMAT = (
-    "{time:YYYY-MM-DDTHH:mm:ss.SSS!UTC}Z | "
-    "{level: <8} | {name}:{function}:{line} | {message}"
+    "<green>{time:YYYY-MM-DDTHH:mm:ss.SSS!UTC}Z</green> | "
+    "<level>{level}</level> | "
+    "<cyan>{name}:{function}:{line}</cyan> | "
+    "<level>{message}</level>"
 )
 
 

@@ -10,12 +10,14 @@ requires-python = ">=3.11"
 dependencies = [
     "loguru>=0.7.3",
     "codetiming>=1.4.0",
-     "humanfriendly>=10.0",
-     "mlflow>=3.18.2",
-     "pydantic>=2.14.4",
-     "pydantic-settings>=2.16.3",
-     "python-dotenv>=1.2.4",
-
+    "humanfriendly>=10.0",
+    "mlflow>=3.18.2",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "python-dotenv>=1.2.4",
+    "langchain-core>=1.9.6",
+    "langchain>=1.7.1",
+    "cloudpathlib>=0.26.0",
 ]
 
 [dependency-groups]
@@ -36,12 +38,24 @@ formatters = [
 notebooks = [
     "ipykernel>=7.4.0",
 ]
+ingestion = [
+    "docling[easyocr]>=2.159.2",
+    "langchain-text-splitters>=1.2.0",
+    "tiktoken>=0.14.0",
+]
 security = [
     "bandit>=1.9.4",
 ]
 tests = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+]
+vectorstore = [
+    "langchain-qdrant>=1.2.0",
+    "qdrant-client>=1.15.1",
+]
+provider = [
+    "langchain-openai>=1.8.11",
 ]
 
 [tool.pytest.ini_options]
@@ -57,7 +71,9 @@ default-groups = [
     "formatters",
     "security",
     "notebooks",
-    "tests"
+    "tests",
+    "ingestion",
+    "vectorstore"
 ]
 
 [tool.ruff]
